@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Três Barras">
+<title>Sítio Três Barras — Brew Guide · Lucca Cafés Especiais</title>
+<meta name="description" content="+90 pts SCA. Honey Process. Simonésia, Minas Gerais. Receita V60 e Aeropress por Deivid Keler.">
+<meta property="og:title" content="Sítio Três Barras · Lucca">
+<meta property="og:description" content="+90 pts SCA. Honey Process. Simonésia, Minas Gerais. Flor de Laranjeira, Tangerina e Baunilha.">
+<meta property="og:image" content="https://i.imgur.com/ADMsTNB.png">
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://i.imgur.com/ADMsTNB.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- Splash de carregamento -->
+<div class="boot" id="boot">
+  <div class="boot-mark">L<span>·</span></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     V60 CINEMÁTICO — fixo durante toda a navegação
+═══════════════════════════════════════════════════ -->
+<div class="cine" id="cine" aria-hidden="true">
+  <canvas class="cine-canvas" id="cineCanvas"></canvas>
+  <svg class="cine-svg" id="cineSvg" viewBox="0 0 280 420" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="coffeeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#3a1a0d"/>
+        <stop offset="60%" stop-color="#5a2510"/>
+        <stop offset="100%" stop-color="#7a3517"/>
+      </linearGradient>
+      <linearGradient id="coffeeGradLight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#8a4520"/>
+        <stop offset="100%" stop-color="#C8481E"/>
+      </linearGradient>
+      <linearGradient id="filterGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%"  stop-color="#F4F1EC" stop-opacity=".95"/>
+        <stop offset="100%" stop-color="#D8D3CB" stop-opacity=".95"/>
+      </linearGradient>
+      <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+        <feOffset dx="0" dy="3" result="offsetblur"/>
+        <feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <clipPath id="cupClip">
+        <path d="M 80 290 Q 80 360 140 360 Q 200 360 200 290 Z"/>
+      </clipPath>
+      <clipPath id="filterClip">
+        <path d="M 70 130 L 210 130 L 145 270 Q 140 275 135 270 Z"/>
+      </clipPath>
+    </defs>
+
+    <g id="cineBean" class="cine-stage">
+      <ellipse cx="140" cy="210" rx="34" ry="48" fill="url(#coffeeGrad)" filter="url(#softShadow)"/>
+      <path d="M 140 162 Q 132 210 140 258 Q 148 210 140 162" stroke="#2a1208" stroke-width="1.5" fill="none" opacity=".7"/>
+    </g>
+
+    <g id="cineFilter" class="cine-stage">
+      <path id="filterBody" d="M 65 130 L 215 130 L 145 280 Q 140 285 135 280 Z"
+            fill="url(#filterGrad)" stroke="#b5b0a8" stroke-width="1" filter="url(#softShadow)"/>
+      <g stroke="rgba(0,0,0,.06)" stroke-width=".6" fill="none">
+        <line x1="95"  y1="130" x2="125" y2="280"/>
+        <line x1="115" y1="130" x2="135" y2="282"/>
+        <line x1="140" y1="130" x2="140" y2="284"/>
+        <line x1="165" y1="130" x2="145" y2="282"/>
+        <line x1="185" y1="130" x2="155" y2="280"/>
+      </g>
+      <ellipse cx="140" cy="130" rx="75" ry="6" fill="#EDE9E1" stroke="#b5b0a8" stroke-width="1"/>
+      <ellipse cx="140" cy="130" rx="68" ry="3.5" fill="#1a1a1a" opacity=".08"/>
+      <g clip-path="url(#filterClip)">
+        <rect id="filterLiquid" x="60" y="280" width="160" height="0" fill="url(#coffeeGradLight)" opacity=".85"/>
+        <path id="filterWave" d="M 60 280 Q 95 277 130 280 T 220 280" fill="none" stroke="#C8481E" stroke-width="1" opacity=".4"/>
+      </g>
+      <path id="pourSpiral"
+            d="M 140 70 Q 110 80 110 95 Q 110 115 140 115 Q 170 115 170 95 Q 170 75 140 80"
+            fill="none" stroke="#C8481E" stroke-width="2" stroke-linecap="round"
+            opacity="0" stroke-dasharray="180" stroke-dashoffset="180"/>
+      <line id="pourStream" x1="140" y1="115" x2="140" y2="135"
+            stroke="#C8481E" stroke-width="2" stroke-linecap="round" opacity="0"/>
+    </g>
+
+    <g id="cineCup" class="cine-stage">
+      <ellipse cx="140" cy="370" rx="80" ry="8" fill="#EDE9E1" stroke="#b5b0a8" stroke-width="1" opacity=".6"/>
+      <path d="M 80 290 Q 80 360 140 360 Q 200 360 200 290 Z"
+            fill="#FAFAF8" stroke="#b5b0a8" stroke-width="1.2" filter="url(#softShadow)"/>
+      <path d="M 200 305 Q 225 305 225 325 Q 225 345 200 345"
+            fill="none" stroke="#b5b0a8" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="140" cy="290" rx="60" ry="5" fill="#FAFAF8" stroke="#b5b0a8" stroke-width="1"/>
+      <ellipse cx="140" cy="290" rx="56" ry="3" fill="#1a1a1a" opacity=".06"/>
+      <g clip-path="url(#cupClip)">
+        <rect id="cupLiquid" x="78" y="360" width="124" height="0" fill="url(#coffeeGrad)"/>
+        <ellipse id="cupSurface" cx="140" cy="360" rx="56" ry="3" fill="#3a1a0d" opacity="0"/>
+        <ellipse id="cupShine" cx="120" cy="358" rx="20" ry="1.5" fill="#fff" opacity="0"/>
+      </g>
+    </g>
+
+    <circle id="cineLogo" cx="140" cy="210" r="0" fill="#C8481E" opacity="0"/>
+  </svg>
+  <div class="cine-stage-label" id="cineLabel"></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="nav">
+  <a href="https://luccacafesespeciais.com.br/" class="nav-brand">
+    <span class="nav-logo">Lucca</span>
+    <span class="nav-sub" id="navSub">Sítio Três Barras · V60</span>
+  </a>
+  <div class="nav-actions">
+    <button class="nav-btn" id="soundBtn" onclick="toggleSound()" title="Som dos avisos" aria-label="Alternar som">
+      <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" id="soundWave"/></svg>
+    </button>
+    <button class="nav-btn" id="focusNavBtn" onclick="toggleFocus()" title="Modo timer" aria-label="Modo timer">◎</button>
+    <button class="nav-btn" onclick="doShare()" title="Compartilhar" aria-label="Compartilhar">⤴</button>
+  </div>
+</nav>
+
+<!-- ═══ JOURNEY BAR ═══ -->
+<nav class="journey" id="journey" aria-label="Progresso do guia">
+  <div class="journey-inner">
+    <a href="#origem" class="j-step" data-section="origem">
+      <span class="j-dot"></span>
+      <span class="j-label">Origem</span>
+    </a>
+    <span class="j-line"></span>
+    <a href="#sensorial" class="j-step" data-section="sensorial">
+      <span class="j-dot"></span>
+      <span class="j-label">Sensorial</span>
+    </a>
+    <span class="j-line"></span>
+    <a href="#receita" class="j-step is-target" data-section="receita">
+      <span class="j-dot"></span>
+      <span class="j-label">Receita</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <div class="hero-body">
+    <div class="hero-kicker">
+      <span class="hk-dot"></span>
+      <span>Matas de Minas · Simonésia</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="curtain-line d1"><span>Três</span></span>
+      <span class="curtain-line d2"><span><em>Barras</em></span></span>
+    </h1>
+    <div class="hero-notes">
+      <span class="curtain-line d3"><span>Flor de Laranjeira. Tangerina. Baunilha.</span></span>
+    </div>
+
+    <p class="hero-consequence">Entre os poucos mineiros que<br>cruzam a marca dos noventa pontos.</p>
+
+    <div class="hero-meta">
+      <div class="hm-item">
+        <span class="hm-num">90<em>+</em></span>
+        <span class="hm-lbl">pts SCA</span>
+      </div>
+      <div class="hm-divider"></div>
+      <div class="hm-item">
+        <span class="hm-num">1.200</span>
+        <span class="hm-lbl">m altitude</span>
+      </div>
+      <div class="hm-divider"></div>
+      <div class="hm-item">
+        <span class="hm-num">H<em>P</em></span>
+        <span class="hm-lbl">honey process</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Role</span>
+    <div class="scroll-tick"></div>
+  </div>
+</section>
+
+<!-- ═══ ORIGEM ═══ -->
+<section class="story" id="origem">
+  <div class="wrap">
+    <div class="story-ghost r" aria-hidden="true">1.200m</div>
+    <span class="label r d1 clip-h">A origem</span>
+    <h2 class="r d2 clip-reveal">Simonésia<br><em>Matas de Minas.</em></h2>
+
+    <p class="story-lead r d3">
+      Horácio cultiva por hábito, não por pressa.
+      Os <em>1.200 metros</em> de altitude fazem o resto —
+      a maturação se estende, o açúcar concentra.
+      O café é o que sobra dessa paciência.
+    </p>
+
+    <div class="producer r">
+      <div class="producer-photo-wrap">
+        <img src="https://i.imgur.com/2Ivq0HO.png"
+             alt="Horácio Antônio de Moura no Sítio Três Barras" loading="lazy">
+        <div class="producer-badge producer-badge-tl">
+          <span class="pb-num">1.200</span>
+          <span class="pb-unit">m</span>
+          <span class="pb-label">altitude</span>
+        </div>
+        <div class="producer-badge producer-badge-br">
+          <span class="pb-num">90<em>+</em></span>
+          <span class="pb-label">pts SCA</span>
+        </div>
+      </div>
+      <div class="producer-info">
+        <div class="producer-role">Produtor</div>
+        <div class="producer-name">Horácio Antônio<br>de Moura</div>
+        <p class="producer-desc">
+          Cultiva no Sítio Três Barras, nas encostas de Simonésia.
+          Um dos poucos mineiros acima de 90 pontos SCA.
+        </p>
+        <div class="producer-meta">
+          <span>Catucaí Vermelho 785/15</span>
+          <span class="meta-dot">·</span>
+          <span>Honey Process</span>
+        </div>
+        <div class="producer-coord">20°07′S · 42°00′W · Simonésia — MG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SENSORIAL ═══ -->
+<section class="tasting" id="sensorial">
+  <div class="tasting-ghost" aria-hidden="true">Sensorial</div>
+  <div class="wrap">
+
+    <div class="tasting-intro">
+      <span class="label r clip-h">Como é a xícara</span>
+      <h2 class="r clip-reveal">Flor de Laranjeira.<br>Tangerina. <em>Baunilha.</em></h2>
+      <p class="tasting-lead r">
+        Aroma de flor de laranjeira e tangerina. Na boca, <em>acidez cítrica brilhante</em>
+        e corpo sedoso que envolve sem pesar.
+        Retrogosto longo — volta em baunilha.
+      </p>
+    </div>
+
+    <div class="flavor-grid r" id="flavorGrid">
+      <div class="flavor-card clip-reveal d1">
+        <div class="flavor-rank">Sabor principal</div>
+        <div class="flavor-big">Flor de Laranjeira</div>
+        <div class="flavor-desc">Delicada, perfumada, elegante. Presente do aroma ao primeiro gole. A assinatura floral.</div>
+        <div class="flavor-intensity">
+          <div class="flavor-int-track"><div class="flavor-int-fill" data-w="92"></div></div>
+          <span class="flavor-int-label">Alta</span>
+        </div>
+      </div>
+      <div class="flavor-card clip-reveal d2">
+        <div class="flavor-rank">Acidez &amp; frescor</div>
+        <div class="flavor-big">Tangerina</div>
+        <div class="flavor-desc">Cítrica e brilhante. Acorda o paladar sem agredir. Frescor que sustenta a xícara inteira.</div>
+        <div class="flavor-intensity">
+          <div class="flavor-int-track"><div class="flavor-int-fill" data-w="85"></div></div>
+          <span class="flavor-int-label">Alta</span>
+        </div>
+      </div>
+      <div class="flavor-card clip-reveal d3">
+        <div class="flavor-rank">Retrogosto</div>
+        <div class="flavor-big">Baunilha</div>
+        <div class="flavor-desc">Surge no fim. Suave, sedosa, persistente. A doçura que fica depois que o gole vai.</div>
+        <div class="flavor-intensity">
+          <div class="flavor-int-track"><div class="flavor-int-fill" data-w="72"></div></div>
+          <span class="flavor-int-label">Média-alta</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="temp-section r">
+      <div class="temp-label">Como muda enquanto esfria</div>
+      <div class="temp-track" id="tempTrack">
+        <div class="temp-item" data-idx="0" data-deg="80–90°C" data-title="Quente"
+          data-text="Flor de laranjeira domina o aroma. A acidez fica contida pela temperatura. Corpo sedoso e envolvente. Baunilha tímida ao fundo."
+          data-notes="Flor de laranjeira · Corpo sedoso · Aroma intenso">
+          <div class="temp-dot-wrap"><div class="temp-dot"></div></div>
+          <div class="temp-deg">80–90°</div>
+          <div class="temp-title">Quente</div>
+          <div class="temp-body">Floral intenso, corpo sedoso.</div>
+        </div>
+        <div class="temp-item" data-idx="1" data-deg="60–70°C" data-title="Ponto ideal"
+          data-text="O ponto. Tangerina aparece com clareza. Acidez cítrica brilhante equilibra a doçura floral. Corpo sedoso. É aqui que o Honey Process se revela."
+          data-notes="Tangerina viva · Acidez brilhante · Floral pleno">
+          <div class="temp-dot-wrap"><div class="temp-dot"></div></div>
+          <div class="temp-deg">60–70°</div>
+          <div class="temp-title">Ponto ideal</div>
+          <div class="temp-body">Tangerina em evidência. O terroir se revela.</div>
+        </div>
+        <div class="temp-item" data-idx="2" data-deg="40–55°C" data-title="Esfriando"
+          data-text="A acidez suaviza. A baunilha assume o protagonismo. A flor de laranjeira se transforma em mel floral — doçura elegante e contínua."
+          data-notes="Baunilha · Mel floral · Retrogosto longo">
+          <div class="temp-dot-wrap"><div class="temp-dot"></div></div>
+          <div class="temp-deg">40–55°</div>
+          <div class="temp-title">Esfriando</div>
+          <div class="temp-body">Baunilha assume. Doçura de mel floral.</div>
+        </div>
+        <div class="temp-item" data-idx="3" data-deg="Ambiente" data-title="Frio"
+          data-text="Quase um chá floral com tangerina. Delicado. Impressionante. A acidez descansa, resta uma doçura limpa de baunilha e pétalas."
+          data-notes="Chá floral · Doçura pura · Baunilha persistente">
+          <div class="temp-dot-wrap"><div class="temp-dot"></div></div>
+          <div class="temp-deg">Frio</div>
+          <div class="temp-title">Transformado</div>
+          <div class="temp-body">Quase um chá floral. Elegância pura.</div>
+        </div>
+        <div class="temp-detail" id="tempDetail"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ RECEITA ═══ -->
+<section class="recipe-section" id="receita">
+  <div class="wrap">
+    <div class="compare-intro r">
+      <span class="label clip-h">A receita</span>
+      <h2 class="clip-reveal">V60 ou Aeropress.<br><em>Depende do dia.</em></h2>
+      <p class="cmp-guidance">
+        Pra clareza floral e o terroir das Matas de Minas, <em>V60</em>.
+        Pra corpo sedoso em dois minutos, <em>Aeropress</em>.
+        Os dois funcionam — escolha como hoje.
+      </p>
+    </div>
+
+    <div class="cmp-cards r" id="cmpCards">
+      <!-- CARD V60 -->
+      <div class="cmp-card selected" data-m="v60" onclick="selectCard('v60')">
+        <div class="cmp-selected-badge">Selecionado</div>
+        <div class="cmp-rec-badge">✦ Lucca recomenda</div>
+        <div class="cmp-img">
+          <img src="https://i.imgur.com/FIkLaUt.png" alt="V60" loading="lazy">
+          <div class="cmp-img-overlay"></div>
+        </div>
+        <div class="cmp-body">
+          <div class="cmp-method-head">
+            <div class="cmp-method-name">V60</div>
+            <span class="cmp-method-tag">Filtrado</span>
+          </div>
+          <div class="cmp-rows">
+            <div class="cmp-r"><span class="cmp-rk">Tempo</span><span class="cmp-rv">~3 min</span></div>
+            <div class="cmp-r"><span class="cmp-rk">Dose</span><span class="cmp-rv">16g <small>240g de água</small></span></div>
+            <div class="cmp-r"><span class="cmp-rk">Moagem</span><span class="cmp-rv">Média-fina</span></div>
+          </div>
+          <div class="cmp-traits">
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Clareza</span><div class="cmp-trait-bar"><div class="cmp-trait-fill red" data-w="92"></div></div></div>
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Floral</span><div class="cmp-trait-bar"><div class="cmp-trait-fill red" data-w="90"></div></div></div>
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Corpo</span><div class="cmp-trait-bar"><div class="cmp-trait-fill red" data-w="48"></div></div></div>
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Doçura</span><div class="cmp-trait-bar"><div class="cmp-trait-fill red" data-w="78"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD AEROPRESS -->
+      <div class="cmp-card" data-m="aeropress" onclick="selectCard('aeropress')">
+        <div class="cmp-selected-badge">Selecionado</div>
+        <div class="cmp-img">
+          <img src="https://i.imgur.com/3z82sYj.png" alt="Aeropress" loading="lazy">
+          <div class="cmp-img-overlay"></div>
+        </div>
+        <div class="cmp-body">
+          <div class="cmp-method-head">
+            <div class="cmp-method-name">Aeropress</div>
+            <span class="cmp-method-tag">Imersão</span>
+          </div>
+          <div class="cmp-rows">
+            <div class="cmp-r"><span class="cmp-rk">Tempo</span><span class="cmp-rv">~2 min</span></div>
+            <div class="cmp-r"><span class="cmp-rk">Dose</span><span class="cmp-rv">29,5g <small>245g de água</small></span></div>
+            <div class="cmp-r"><span class="cmp-rk">Moagem</span><span class="cmp-rv">Bimodal</span></div>
+          </div>
+          <div class="cmp-traits">
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Clareza</span><div class="cmp-trait-bar"><div class="cmp-trait-fill green" data-w="65"></div></div></div>
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Floral</span><div class="cmp-trait-bar"><div class="cmp-trait-fill green" data-w="80"></div></div></div>
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Corpo</span><div class="cmp-trait-bar"><div class="cmp-trait-fill green" data-w="88"></div></div></div>
+            <div class="cmp-trait-row"><span class="cmp-trait-key">Doçura</span><div class="cmp-trait-bar"><div class="cmp-trait-fill green" data-w="90"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METHOD SWITCH -->
+  <div class="method-wrap r">
+    <div class="method-switch" id="mSwitch" data-m="v60">
+      <div class="method-pill" id="mPill"></div>
+      <button class="on" data-m="v60" onclick="setMethod('v60')">V60</button>
+      <button data-m="aeropress" onclick="setMethod('aeropress')">Aeropress</button>
+    </div>
+  </div>
+
+  <!-- METHOD CONTENT -->
+  <div id="mContent">
+    <div class="wrap r" style="padding-top:14px">
+      <div class="params">
+        <div class="param"><span class="param-v" id="pCoffee">16g</span><span class="param-k">Café</span></div>
+        <div class="param"><span class="param-v" id="pWater">240g</span><span class="param-k">Água</span></div>
+        <div class="param"><span class="param-v" id="pTemp">92°C</span><span class="param-k">Temperatura</span></div>
+        <div class="param"><span class="param-v" id="pGrind">Média-fina</span><span class="param-k">Moagem</span></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="curator r">
+        <div class="curator-head">
+          <div class="curator-photo-wrap">
+            <img src="https://i.imgur.com/7DXZz15.png" alt="Deivid Keler"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="curator-fb">DK</div>
+          </div>
+          <div>
+            <div class="curator-role">Receita do curador</div>
+            <div class="curator-name">Deivid Keler</div>
+          </div>
+          <span class="curator-tag">✦ Lucca Lab</span>
+        </div>
+        <p class="curator-note" id="curatorNote">
+          "O Três Barras tem um perfil floral tão delicado que temperatura errada apaga tudo.
+          Trabalhamos <em>92°C</em> no V60 porque o filtro já faz o trabalho de limpeza —
+          a flor de laranjeira aparece com clareza e a tangerina fecha com acidez brilhante."
+        </p>
+        <div class="curator-pills" id="whyItems"></div>
+      </div>
+    </div>
+
+    <div class="wrap dial-wrap r">
+      <div class="dial-card">
+        <div class="dial-top">
+          <span class="dial-title">Ajuste a dose</span>
+          <span class="ratio-pill" id="ratioPill">1 : 15</span>
+        </div>
+        <div class="ideal-tag" id="idealTag">
+          <span class="ideal-dot"></span>
+          <span id="idealTxt">Nossa receita · 16g</span>
+        </div>
+        <div class="dose-disp">
+          <span class="dose-n" id="doseN">16</span>
+          <span class="dose-unit">g de café</span>
+        </div>
+        <div class="dose-water">→ <b id="doseW">240</b>g de água total</div>
+        <div class="slider-row">
+          <div class="ideal-mark" id="iMark"></div>
+          <input type="range" id="slider" min="10" max="25" value="16" step="1" class="ideal-pos" aria-label="Dose de café">
+        </div>
+        <div class="slider-limits"><span id="sMin">10g</span><span id="sMax">25g</span></div>
+
+        <!-- ═══════ BLOCO V60 ═══════ -->
+        <div id="blockV60">
+          <div class="flow">
+            <div class="flow-a flow-bloom" id="fBloom"></div>
+            <div class="flow-a flow-main" id="fMain"></div>
+          </div>
+          <div class="water-grid">
+            <div class="wg"><div class="wg-l">Pré-infusão</div><div class="wg-v" id="w0">35</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">Despejo</div><div class="wg-v" id="w1">205</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">Total</div><div class="wg-v" id="w2">240</div><div class="wg-s">g</div></div>
+          </div>
+        </div>
+
+        <!-- ═══════ BLOCO AEROPRESS ═══════ -->
+        <div id="blockAeropress" style="display:none">
+          <div class="water-grid" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.04)">
+            <div class="wg"><div class="wg-l">1ª água</div><div class="wg-v" id="aw0">70</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">2ª água</div><div class="wg-v" id="aw1">100</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">Bypass</div><div class="wg-v" id="aw2">75</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">Total</div><div class="wg-v" id="aw3">245</div><div class="wg-s">g</div></div>
+          </div>
+          <div class="water-grid" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.04)">
+            <div class="wg"><div class="wg-l">Café grosso</div><div class="wg-v">28</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">Café fino</div><div class="wg-v">1,5</div><div class="wg-s">g</div></div>
+            <div class="wg"><div class="wg-l">Proporção</div><div class="wg-v">1:8</div><div class="wg-s">&nbsp;</div></div>
+          </div>
+        </div>
+
+        <div class="calibration">
+          <div class="calib-head">Zona de extração</div>
+          <div class="calib-bar"><div class="calib-cursor" id="calibCursor"></div></div>
+          <div class="calib-labels"><span>Sub</span><span>Ideal</span><span>Sobre</span></div>
+          <div class="calib-zone" id="calibZone">— ajuste a dose —</div>
+        </div>
+
+        <div class="last-dose" id="lastDose">
+          <span class="ld-label">Sua última</span>
+          <span class="ld-val"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer" id="timer">
+      <span class="timer-label" id="timerLabel">Pronto?</span>
+      <span class="timer-clock" id="clock">0:00</span>
+      <button class="t-btn" id="tPlay" onclick="toggleTimer()" aria-label="Play/pausa">▶</button>
+      <button class="t-btn" onclick="resetTimer()" aria-label="Resetar">↺</button>
+      <button class="focus-btn" onclick="toggleFocus()">Foco</button>
+    </div>
+
+    <section class="wrap steps-head" id="stepsSection">
+      <span class="label r clip-h">Passo a passo</span>
+      <h2 class="r" id="stepsTitle">
+        <span class="curtain-line d1"><span>Pré-infusão e</span></span>
+        <span class="curtain-line d2"><span>um despejo.</span></span>
+        <span class="curtain-line d3"><span><em>Xícara limpa.</em></span></span>
+      </h2>
+
+      <!-- ═══════ STEPS V60 ═══════ -->
+      <div class="steps-list" id="stepsV60">
+        <div class="step active" data-step="0" onclick="goStep(0)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/vEpyXTj.gif" alt="Pré-infusão" loading="lazy">
+            <span class="step-num">1</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Pré-infusão</span>
+            <span class="step-badge" data-b="bloom">+35g</span>
+          </div>
+          <div class="step-time">0:00 — 0:30</div>
+          <div class="step-body">
+            <p class="step-text">Despeje <strong class="t-bloom">35g</strong> em espiral suave,
+            do centro pra fora. Sature todo o pó. <strong>30 segundos</strong>.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+        <div class="step" data-step="1" onclick="goStep(1)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/jobS8js.gif" alt="Despejo" loading="lazy">
+            <span class="step-num">2</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Despejo principal</span>
+            <span class="step-badge" data-b="main">+205g</span>
+          </div>
+          <div class="step-time">0:30 — 1:15 · Total: <span class="t-total">240g</span></div>
+          <div class="step-body">
+            <p class="step-text">Despeje os <strong class="t-main">205g</strong> em espiral
+            contínua. Termine em <strong>1:15</strong>.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+        <div class="step" data-step="2" onclick="goStep(2)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/JnZi5eb.png" alt="Drenagem" loading="lazy">
+            <span class="step-num">3</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Drenagem</span>
+            <span class="step-badge">até 3:00</span>
+          </div>
+          <div class="step-time">1:15 → 3:00</div>
+          <div class="step-body">
+            <p class="step-text">Deixe drenar. Termina <strong>antes dos 3 min</strong>.
+            Antes de 2:30 → mais fino. Depois de 3:00 → mais grosso.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════ STEPS AEROPRESS ═══════ -->
+      <div class="steps-list" id="stepsAeropress" style="display:none">
+
+        <div class="step active" data-step="0" onclick="goStep(0)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/qNROgve.jpeg" alt="Filtro duplo" loading="lazy">
+            <span class="step-num">1</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Filtro duplo</span>
+            <span class="step-badge">prep</span>
+          </div>
+          <div class="step-time">Antes de começar</div>
+          <div class="step-body">
+            <p class="step-text">Coloque <strong>dois filtros de papel</strong> na tampa do Aeropress.
+            Enxágue com água quente. <strong>Descarte a água</strong> do enxágue.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="1" onclick="goStep(1)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/U5dNVJz.jpeg" alt="Café moído" loading="lazy">
+            <span class="step-num">2</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Café bimodal</span>
+            <span class="step-badge">28g + 1,5g</span>
+          </div>
+          <div class="step-time">Moagem grossa + pitada fina</div>
+          <div class="step-body">
+            <p class="step-text">Adicione <strong>28g moído muito grosso</strong>. Em seguida,
+            <strong>1,5g moído muito fino</strong> por cima. A pitada fina adiciona complexidade floral.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="2" onclick="goStep(2)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/aGqRYKg.gif" alt="Primeira água" loading="lazy">
+            <span class="step-num">3</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">1ª água + agitação</span>
+            <span class="step-badge" data-b="aw0">+70g</span>
+          </div>
+          <div class="step-time">0:00 — 0:20 · 85°C</div>
+          <div class="step-body">
+            <p class="step-text">Despeje <strong class="t-aw0">70g</strong> de água a
+            <strong>85°C</strong> e inicie o timer. <strong>Mexa 20 vezes</strong> de forma
+            firme e constante.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="3" onclick="goStep(3)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/bdfAh8O.gif" alt="Segunda água" loading="lazy">
+            <span class="step-num">4</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">2ª água</span>
+            <span class="step-badge" data-b="aw1">+100g</span>
+          </div>
+          <div class="step-time">0:20 — 0:30 · Total na câmara: 170g</div>
+          <div class="step-body">
+            <p class="step-text">Despeje mais <strong class="t-aw1">100g</strong> de água.
+            Feche a tampa com os filtros.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="4" onclick="goStep(4)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/apoqpSP.gif" alt="Pressionar" loading="lazy">
+            <span class="step-num">5</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Virar e pressionar</span>
+            <span class="step-badge">até 1:50</span>
+          </div>
+          <div class="step-time">0:30 → 1:50</div>
+          <div class="step-body">
+            <p class="step-text"><strong>Vire o Aeropress</strong> sobre o copo e pressione
+            lenta e constantemente. A extração deve terminar em torno de <strong>1:50</strong>.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="step" data-step="5" onclick="goStep(5)">
+          <div class="step-img">
+            <img src="https://i.imgur.com/eriUBE3.gif" alt="Bypass" loading="lazy">
+            <span class="step-num">6</span>
+          </div>
+          <div class="step-head">
+            <span class="step-title">Bypass</span>
+            <span class="step-badge" data-b="aw2">+75g</span>
+          </div>
+          <div class="step-time">Após a extração · Total: 245g</div>
+          <div class="step-body">
+            <p class="step-text">Complete com <strong class="t-aw2">75g</strong> de água quente
+            diretamente no copo. O bypass revela a <strong>tangerina</strong> e preserva a
+            <strong>baunilha</strong> no retrogosto.</p>
+            <div class="step-prog"><div class="step-prog-fill"></div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tip r">
+        <div class="tip-dot">✦</div>
+        <div class="tip-txt" id="tipTxt">
+          <p><strong>Calibração V60:</strong> antes de 2:30 → mais fino. Depois de 3:00 → mais grosso.</p>
+          <p><strong>Calibração Aeropress:</strong> pressão muito fácil → moagem mais fina. Pressão travando → mais grossa.</p>
+          <p>V60 a <strong>92°C</strong>. Aeropress a <strong>85°C</strong>. Sem improviso.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ═══ FEEDBACK ═══ -->
+<section class="feedback" id="feedback">
+  <div class="wrap">
+    <div class="fb-card r">
+      <span class="label">Conta pra gente</span>
+      <h2>Como ficou<br><em>sua xícara?</em></h2>
+      <p class="fb-lead">
+        Deivid lê todas. Ajuda a calibrar a próxima receita.
+      </p>
+      <div class="fb-opts">
+        <button class="fb-opt" data-fb="perfect"
+          data-msg="Oi Deivid! Fiz o Sítio Três Barras e ficou no ponto. Quis contar como foi.">
+          <span class="fb-label">No ponto</span>
+          <span class="fb-sub">Ficou como descrito</span>
+        </button>
+        <button class="fb-opt" data-fb="acidic"
+          data-msg="Oi Deivid, fiz o Sítio Três Barras mas ficou mais ácido do que esperava. Pode me ajudar a calibrar?">
+          <span class="fb-label">Mais ácido</span>
+          <span class="fb-sub">Faltou doçura</span>
+        </button>
+        <button class="fb-opt" data-fb="bitter"
+          data-msg="Oi Deivid, fiz o Sítio Três Barras mas ficou mais amargo do que esperava. Pode me ajudar a calibrar?">
+          <span class="fb-label">Mais amargo</span>
+          <span class="fb-sub">Passou do ponto</span>
+        </button>
+     
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEXT ═══ -->
+<section class="next">
+  <div class="wrap">
+    <div class="next-grid r">
+      <div class="next-text">
+        <span class="label">Depois do Três Barras</span>
+        <h3>O próximo café<br>já chegou na <em>curadoria.</em></h3>
+        <p>
+          Outras honey das Matas de Minas, naturais do Cerrado,
+          lavados da Mantiqueira. Pequenos produtores há mais de vinte anos —
+          o café que vai te marcar provavelmente já está na próxima caixa.
+        </p>
+        <div class="next-actions">
+          <a href="https://luccacafesespeciais.com.br/cafes/" class="btn btn-fill">Ver curadoria</a>
+          <a href="https://www.instagram.com/luccacafesespeciais/" target="_blank" rel="noopener" class="btn btn-out">@luccacafesespeciais</a>
+        </div>
+      </div>
+      <div class="next-qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=10&color=1a1a1a&bgcolor=F4F1EC&data=https%3A%2F%2Fluccacafesespeciais.com.br%2F"
+             alt="QR · luccacafesespeciais.com.br" loading="lazy">
+        <span>Aponte a câmera</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <div class="foot-logo">Lucca</div>
+      <div class="foot-tag">Cafés Especiais · Desde 2002</div>
+    </div>
+    <div class="foot-manifesto">
+      O maior garimpo de café do Brasil.<br>
+      Pequenos produtores, lotes raros, torra fresca.
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<button class="fab" id="fab" onclick="window.print()" aria-label="Salvar PDF">
+  <svg viewBox="0 0 24 24">
+    <path d="M12 15V3m0 12l-4-4m4 4 4-4"/>
+    <path d="M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
+  </svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
